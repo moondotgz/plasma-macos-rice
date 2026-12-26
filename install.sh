@@ -46,6 +46,7 @@ step_check() {
   local c
   for c in kpackagetool6 kwriteconfig6 qdbus6 kstart kioclient python3; do has $c || { warn "missing command: $c"; exit 1; }; done
   for c in git curl file; do has $c || warn "missing: $c (some steps need it)"; done
+  for c in kdialog ktrash6; do has $c || warn "missing: $c (needed to empty the trash from the dock)"; done
   has vicinae || warn "Vicinae not found: the Spotlight button opens it (https://vicinae.com)"
   [ -d /usr/share/plasma/plasmoids/org.kde.plasma.kickerdash ] || warn "kdeplasma-addons not found: no fullscreen app grid"
   [ -d /usr/lib/qt6/qml/QtQuick/Pdf ] || [ -d /usr/lib64/qt6/qml/QtQuick/Pdf ] || warn "Qt PDF not found (Arch: qt6-webengine): Quick Look needs it"

@@ -29,6 +29,16 @@ PlasmoidItem {
         runner.connectSource("kioclient move " + urls.map(shellQuote).join(" ") + " trash:/");
     }
 
+    function emptyTrash() {
+        const pt = Qt.locale().name.startsWith("pt");
+        const question = pt ? "Apagar para sempre os itens da lixeira? Isso não pode ser desfeito."
+                            : "Permanently delete the items in the trash? This can't be undone.";
+        runner.connectSource("kdialog --icon user-trash-full --title " + shellQuote(Plasmoid.title)
+            + " --warningcontinuecancel " + shellQuote(question)
+            + " --continue-label " + shellQuote(pt ? "Esvaziar" : "Empty")
+            + " || exit 0; ktrash6 --empty && { canberra-gtk-play -i trash-empty 2>/dev/null || true; }");
+    }
+
     function openTrash() {
         runner.connectSource("kstart --application org.kde.dolphin --url trash:/");
     }
@@ -52,7 +62,7 @@ PlasmoidItem {
             text: i18ndc(root.domain, "@action:inmenu Empty the trash", "Empty")
             icon.name: "trash-empty-symbolic"
             enabled: root.hasContents
-            onTriggered: trashModel.emptyTrashBin() // KDE asks for confirmation
+            onTriggered: root.emptyTrash()
         },
         PlasmaCore.Action {
             text: i18ndc(root.domain, "@action:inmenu", "Trash Settings…")
