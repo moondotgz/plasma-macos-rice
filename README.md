@@ -4,7 +4,7 @@ A menu bar, a dock and the small behaviours that make Plasma feel like a Mac. Bu
 
 ![Plasma desktop with a macOS-style menu bar on top and a floating dock with Downloads and Trash below](screenshot.jpg)
 
-*Orange folders and accents: [adachi-rei-plasma](https://github.com/moondotgz/adachi-rei-plasma). Wallpaper: Adachi Rei (by Missile39), illustrated by [katorea](https://x.com/katorea_0139), from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3342890148).*
+*Orange folders and accents: [adachi-rei-plasma](https://github.com/moondotgz/adachi-rei-plasma). The glass app icons are a personal set and not part of this repo. Wallpaper: Adachi Rei (by Missile39), illustrated by [katorea](https://x.com/katorea_0139), from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3342890148).*
 
 | Piece | What you get |
 |---|---|
