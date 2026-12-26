@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "local.phoenix.downloads", "Name": "Downloads Stack", "Description": "Dock divider and Downloads folder with progress", "Icon": "folder-downloads", "Category": "File System", "License": "GPL-2.0-or-later", "Version": "1.0" },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Copy the Waywallen wallpaper to the SDDM login screen
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/plasma-macos-rice/sync-waywallen.sh
+Nice=19
+IOSchedulingClass=idle

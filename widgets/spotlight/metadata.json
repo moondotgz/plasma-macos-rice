@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "local.phoenix.spotlight", "Name": "Spotlight", "Description": "Opens Vicinae", "Icon": "search-symbolic", "Category": "System Information", "License": "GPL-2.0-or-later", "Version": "1.0" },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,5 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": { "Id": "local.phoenix.controlcentre", "Name": "Control Centre", "Description": "macOS-style quick controls", "Icon": "configure-symbolic", "Category": "System Information", "License": "GPL-2.0-or-later", "Version": "1.0" },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

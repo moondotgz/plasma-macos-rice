@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "File System",
+        "Description": "Dock trash that uses the icon theme's full-colour empty and full icons",
+        "Icon": "user-trash",
+        "Id": "local.phoenix.macostrash",
+        "License": "GPL-2.0-or-later",
+        "Name": "macOS Trash",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

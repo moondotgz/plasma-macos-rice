@@ -1,0 +1,9 @@
+#!/bin/sh
+# Quick Look for Dolphin: quicklook FILE
+[ -n "$1" ] || { echo "usage: quicklook FILE" >&2; exit 2; }
+f=$(realpath -- "$1") || exit 1
+here=$(dirname -- "$(realpath -- "$0")")
+mime=$(file --brief --mime-type -- "$f")
+size=$(stat -c %s -- "$f")
+url=$(python3 -Ic 'import sys,pathlib; print(pathlib.Path(sys.argv[1]).as_uri())' "$f") || exit 1
+QML_XHR_ALLOW_FILE_READ=1 exec /usr/lib/qt6/bin/qml --apptype widget "$here/QuickLook.qml" -- "$url" "$mime" "$size"
