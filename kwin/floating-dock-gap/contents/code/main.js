@@ -5,7 +5,8 @@
  * that they do not touch a floating bottom dock.
  *
  * Safety rules:
- *  - The maximize state is never changed; only frameGeometry is written.
+ *  - Only frameGeometry is written. The one exception is a window that lost
+ *    half of its maximize state because of that, see lostVertical().
  *  - Geometry is written from a timer, never from inside a KWin signal.
  *  - A window is only touched while it has the exact geometry KWin gives a
  *    maximized window, or the one this script gave it.
@@ -13,6 +14,7 @@
  *  - Writes are rate limited per window, in case a client refuses the size.
  */
 
+const MAXIMIZE_HORIZONTAL = 2;
 const MAXIMIZE_FULL = 3;
 const MAX_GAP = 200;
 const RATE_WINDOW_MS = 2000;
@@ -84,6 +86,23 @@ function targetFor(win, base) {
     return isValidRect(target) ? target : null;
 }
 
+// A window can lose only the vertical half of its maximize state (seen with
+// Steam). KWin then keeps the shortened height but moves the window down by the
+// gap, so it reaches into the dock, which stops floating. Recognised by having
+// exactly the width and height this script gives; any other height is left alone.
+function lostVertical(win, state) {
+    if (win.maximizeMode !== MAXIMIZE_HORIZONTAL || state.requestedMode !== MAXIMIZE_HORIZONTAL) {
+        return false;
+    }
+    const current = win.frameGeometry;
+    const base = workspace.clientArea(KWin.MaximizeArea, win);
+    if (!isValidRect(current) || !isValidRect(base)) {
+        return false;
+    }
+    const target = targetFor(win, base);
+    return !!target && sameRect(current, { x: target.x, y: current.y, width: target.width, height: target.height });
+}
+
 function mayWrite(state) {
     const now = Date.now();
     if (now < state.blockedUntil) {
@@ -102,6 +121,12 @@ function mayWrite(state) {
 function apply(state) {
     const win = state.win;
     if (win.deleted || !win.output || win.fullScreen || win.minimized || win.move || win.resize) {
+        return;
+    }
+    if (lostVertical(win, state)) {
+        if (mayWrite(state)) {
+            win.setMaximize(true, true); // its signals bring it back here for the gap
+        }
         return;
     }
     // requestedMode differs from maximizeMode while the client has not yet
@@ -180,7 +205,7 @@ function track(win) {
         schedule(id);
     });
     win.frameGeometryChanged.connect(() => {
-        if (win.maximizeMode === MAXIMIZE_FULL) {
+        if (win.maximizeMode === MAXIMIZE_FULL || win.maximizeMode === MAXIMIZE_HORIZONTAL) {
             schedule(id);
         }
     });
